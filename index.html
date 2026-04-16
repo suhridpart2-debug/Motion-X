@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion X | Immersive AR Experience</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- MediaPipe Hands CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- App Styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- App Branding Badge -->
+    <div class="branding-badge">Crafted by Mahesh</div>
+
+    <!-- Start Overlay -->
+    <div id="startOverlay">
+        <!-- App Branding -->
+        <h1>Motion X</h1>
+        <p class="tagline">Immersive Gesture-Powered AR Experience</p>
+        <button class="start-btn" id="startBtn">Enter Experience</button>
+    </div>
+
+    <!-- VR/AR Viewport -->
+    <div class="video-container">
+        <video class="input_video" autoplay playsinline></video>
+        <canvas id="bgCanvas"></canvas>
+        <canvas id="mainCanvas"></canvas>
+    </div>
+
+    <!-- UI Overlay (HUD) -->
+    <div id="hud" class="hidden">
+        <div class="panel">
+            <div class="stat">System Status: <span class="val">Active</span></div>
+            <div class="stat">Hands Detected: <span class="val" id="ui-hands">0</span></div>
+            <div class="stat">Engine FPS: <span class="val" id="ui-fps">0</span></div>
+        </div>
+        <div class="panel">
+            <div class="stat">Active Gesture: <span class="val" id="ui-gesture">Listening...</span></div>
+            <div class="stat">Hand Spread: <span class="val" id="ui-spread">0%</span></div>
+        </div>
+    </div>
+
+    <!-- Theme Control Center -->
+    <div id="themes" class="hidden">
+        <button class="theme-btn active" data-theme="Rainbow">Rainbow</button>
+        <button class="theme-btn" data-theme="Cyberpunk">Cyberpunk</button>
+        <button class="theme-btn" data-theme="Lava">Lava</button>
+        <button class="theme-btn" data-theme="Ocean">Ocean</button>
+        <button class="theme-btn" data-theme="Galaxy">Galaxy</button>
+    </div>
+
+    <!-- Developer Credit -->
+    <div class="dev-credit">
+        Developer <strong>Mahesh</strong>
+    </div>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
